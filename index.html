@@ -710,8 +710,8 @@ function drawJogo(t){
   ctx.save();rr(x+1,yy+1,bw-2,84,5);ctx.clip();
   const gl=ctx.createRadialGradient(x+bw/2,yy+70,4,x+bw/2,yy+70,80);gl.addColorStop(0,m.cor+(on?'55':'22'));gl.addColorStop(1,m.cor+'00');ctx.fillStyle=gl;ctx.fillRect(x,yy,bw,86);
   ctx.fillStyle='#00000040';ctx.beginPath();ctx.ellipse(x+bw/2,yy+80,60,4,0,0,7);ctx.fill();
-  if(i===0){const a=pi('JÚLIO'),b=pi('URSO');[a,b].forEach((ci,k)=>{if(ci>=0)drawSprite({x:x+bw*(k?0.68:0.32),y:yy+80,facing:k?-1:1,ci,st:'idle',anim:t},null,yy+80,false);});}
-  else{const a=pi('JÚLIO'),bb=BOB(false);if(a>=0)drawSprite({x:x+bw*0.36,y:yy+80,facing:1,ci:a,st:'idle',anim:t},null,yy+80,false);if(bb>=0)drawSprite({x:x+bw*0.7,y:yy+80,facing:-1,ci:bb,st:'idle',anim:t},null,yy+80,false);}
+  if(i===0){const a=pi('IGOR'),b=pi('DORA');[a,b].forEach((ci,k)=>{if(ci>=0)drawSprite({x:x+bw*(k?0.68:0.32),y:yy+80,facing:k?-1:1,ci,st:'idle',anim:t},null,yy+80,false);});}
+  else{const a=pi('IGOR'),bb=pi('BOB REAL')>=0?pi('BOB REAL'):BOB(true);if(a>=0)drawSprite({x:x+bw*0.36,y:yy+80,facing:1,ci:a,st:'idle',anim:t},null,yy+80,false);if(bb>=0)drawSprite({x:x+bw*0.7,y:yy+80,facing:-1,ci:bb,st:'idle',anim:t},null,yy+80,false);}
   ctx.restore();
   if(!on){rr(x,yy,bw,bh,6);ctx.fillStyle='#050a1c70';ctx.fill();}
   ctx.fillStyle=m.cor;ctx.fillRect(x+bw/2-22,yy+88,44,1.2);
@@ -746,7 +746,7 @@ const COR_MODO=['#b36bff','#3fa9ff','#3fd08a'];
 function drawModes(t){
  fundoMenu(t,cen);titulo('ESCOLHA O MODO · '+(sel.jogo?'TREINO':'LUTA · '+NIVEIS[sel.nivel].nome));
  const bw=110,bh=122,gap=10,x0=(W-(3*bw+2*gap))/2,y=48;
- const porNome=n=>ROSTER.findIndex(c=>c.nome===n),amostra=[['JÚLIO','URSO'],['IGOR','RAUL 2'],['JÚLIO','IGOR']].map((ns,m)=>{const v=ns.map(porNome).filter(i=>i>=0&&MODOS[m].f(ROSTER[i]));const l=listaModo(m);while(v.length<2&&l.length)v.push(l[v.length]);return v;});
+ const porNome=n=>ROSTER.findIndex(c=>c.nome===n),amostra=[['JÚLIO','URSO'],['IGOR','RAUL 2'],['IGOR','JÚLIO']].map((ns,m)=>{const v=ns.map(porNome).filter(i=>i>=0&&MODOS[m].f(ROSTER[i]));const l=listaModo(m);while(v.length<2&&l.length)v.push(l[v.length]);return v;});
  MODOS.forEach((m,i)=>{
   const on=sel.modo===i,lift=on?-3-Math.sin(t/12):0,x=x0+i*(bw+gap),yy=y+lift,cor=COR_MODO[i];
   card(x,yy,bw,bh,on,cor,6);
