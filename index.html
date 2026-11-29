@@ -55,6 +55,7 @@ p{margin:0;font-size:13px;color:var(--mute)}
 .stage{position:relative}
 .sys{display:flex;flex-direction:column;gap:8px;align-items:center}
 .pad .sys button{width:auto;height:34px;padding:0 14px;border-radius:999px;font:600 12px Inter,sans-serif;letter-spacing:.03em;background:linear-gradient(180deg,#1c2b55,#0a1228);border:1px solid var(--line);box-shadow:0 3px 0 #050a1c}
+.pad .sys button.sair{background:linear-gradient(180deg,#8a2030,#4a0c16);border-color:#ff6b7a88}
 .ajuda{background:#0a1228b0;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .ajuda summary{cursor:pointer;font:400 12px 'Press Start 2P',monospace;color:var(--y);padding:6px 0;list-style:none;display:flex;align-items:center;gap:10px}
 .ajuda summary::-webkit-details-marker{display:none}
@@ -118,7 +119,7 @@ p{margin:0;font-size:13px;color:var(--mute)}
 <div class="cab"><canvas id="c" width="1152" height="648" tabindex="0" aria-label="Jogo de luta"></canvas></div>
 <div class="pad" aria-label="Controles na tela">
  <div class="dir"><button class="ul" data-k="ArrowUp ArrowLeft" aria-label="Pular para a esquerda">↖</button><button class="up" data-k="ArrowUp" aria-label="Pular">↑</button><button class="ur" data-k="ArrowUp ArrowRight" aria-label="Pular para a direita">↗</button><button class="lf" data-k="ArrowLeft" aria-label="Esquerda">←</button><button class="dn" data-k="ArrowDown" aria-label="Baixo">↓</button><button class="rt" data-k="ArrowRight" aria-label="Direita">→</button></div>
- <div class="sys"><button data-sys="pause" aria-label="Pausar">⏸ Pausa</button><button data-sys="enter" aria-label="Enter">Enter</button><button data-sys="full" aria-label="Tela cheia">⛶ Tela cheia</button></div>
+ <div class="sys"><button data-sys="pause" aria-label="Pausar">⏸ Pausa</button><button data-sys="enter" aria-label="Enter">Enter</button><button data-sys="full" aria-label="Tela cheia">⛶ Tela cheia</button><button data-sys="sair" class="sair" aria-label="Sair da luta ou do treino">✕ Sair</button></div>
  <div class="act"><button data-k="KeyA" aria-label="Soco">A<small>soco</small></button><button data-k="KeyS" aria-label="Direto">S<small>direto</small></button><button class="k" data-k="KeyD" aria-label="Chute">D<small>chute</small></button><button class="k" data-k="KeyF" aria-label="Chute especial">F<small>giro</small></button></div>
 </div>
 </div>
@@ -128,7 +129,7 @@ p{margin:0;font-size:13px;color:var(--mute)}
  <div><b>Mover</b><kbd>←</kbd> <kbd>→</kbd> andar · <kbd>↑</kbd> pular · <kbd>↖</kbd> <kbd>↗</kbd> (ou <kbd>↑</kbd> + <kbd>←</kbd>/<kbd>→</kbd>) pular para trás / para frente</div>
  <div><b>Golpes</b><kbd>A</kbd> jab · <kbd>A</kbd> <kbd>A</kbd> jab + direto · <kbd>S</kbd> direto (mão de trás) · <kbd>D</kbd> chute · <kbd>F</kbd> chute especial / giro · chute no ar = voadora</div>
  <div><b>Técnicas</b>Segure <b style="display:inline">para trás</b> para defender · <kbd>↓</kbd> <kbd>→</kbd> + <kbd>D</kbd> = chute giratório · <kbd>→</kbd> + <kbd>F</kbd> = especial do IAN · JÚLIO, JÚLIO 2 e JÚLIO 3: <kbd>←</kbd> + <kbd>D</kbd> = passo de costas + coice · <kbd>→</kbd> <kbd>→</kbd> + <kbd>D</kbd> = sobre passo + chute</div>
- <div><b>Extras</b><kbd>P</kbd> ou ⏸ pausa · <kbd>Enter</kbd> confirma / continua · <kbd>Esc</kbd> volta à seleção · <kbd>1</kbd> mostra hitboxes</div>
+ <div><b>Extras</b><kbd>P</kbd> ou ⏸ pausa · <kbd>Enter</kbd> confirma / continua · <kbd>Esc</kbd> ou ✕ Sair volta à seleção · <kbd>1</kbd> mostra hitboxes</div>
  <div><b>Treino</b>Escolha TREINO na primeira tela para chutar o BOB à vontade: sem tempo, sem nocaute e com contador de golpes.</div>
 </section>
 </details>
@@ -882,6 +883,7 @@ try{if(!matchMedia('(pointer:coarse)').matches)document.getElementById('ajuda').
 document.querySelectorAll('[data-sys]').forEach(b=>b.addEventListener('pointerdown',e=>{
  e.preventDefault();focused=true;const t=b.dataset.sys;
  if(t==='pause')togglePause();
+  else if(t==='sair'){if(mode==='fight'){mode='select';paused=false;}else taps.add('Escape');}   // sair da luta/treino e voltar à seleção
  else if(t==='enter'){if(paused)paused=false;else taps.add('Enter');}
  else if(t==='full'){const st=document.querySelector('.stage');
   try{const r=document.fullscreenElement?document.exitFullscreen():(st.requestFullscreen||st.webkitRequestFullscreen).call(st);
