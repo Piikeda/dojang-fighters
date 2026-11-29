@@ -55,6 +55,7 @@ p{margin:0;font-size:13px;color:var(--mute)}
 .stage{position:relative}
 .sys{display:flex;flex-direction:column;gap:8px;align-items:center}
 .pad .sys button{width:auto;height:34px;padding:0 14px;border-radius:999px;font:600 12px Inter,sans-serif;letter-spacing:.03em;background:linear-gradient(180deg,#1c2b55,#0a1228);border:1px solid var(--line);box-shadow:0 3px 0 #050a1c}
+.pad .sys button[hidden]{display:none}
 .pad .sys button.sair{background:linear-gradient(180deg,#8a2030,#4a0c16);border-color:#ff6b7a88}
 .ajuda{background:#0a1228b0;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .ajuda summary{cursor:pointer;font:400 12px 'Press Start 2P',monospace;color:var(--y);padding:6px 0;list-style:none;display:flex;align-items:center;gap:10px}
@@ -880,6 +881,8 @@ if(location.hostname.endsWith('github.io')){   // contador de visitas (hits.sh) 
 }
 const togglePause=()=>{if(mode==='fight')paused=!paused;};
 try{if(!matchMedia('(pointer:coarse)').matches)document.getElementById('ajuda').open=true;}catch(_){}
+{const bs=document.querySelector('[data-sys=sair]');let ult=null;   // Sair na luta/treino, Voltar na seleção, escondido na 1ª tela
+ setInterval(()=>{const k=mode==='fight'?'sair':sel.step<=-3?'':'voltar';if(k===ult)return;ult=k;bs.hidden=!k;bs.textContent=k==='sair'?'✕ Sair':'← Voltar';bs.classList.toggle('sair',k==='sair');bs.setAttribute('aria-label',k==='sair'?'Sair da luta ou do treino':'Voltar');},120);}
 document.querySelectorAll('[data-sys]').forEach(b=>b.addEventListener('pointerdown',e=>{
  e.preventDefault();focused=true;const t=b.dataset.sys;
  if(t==='pause')togglePause();
