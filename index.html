@@ -855,7 +855,7 @@ const keys=new Set(),taps=new Set();
 let mode='select',match=null,debug=false,menuT=0;
 const MODOS=[{nome:'ANIMADO',desc:'SÓ PIXEL ART',f:c=>!c.real},{nome:'REAL',desc:'SÓ OS REALISTAS',f:c=>c.real},{nome:'GERAL',desc:'TODOS JUNTOS',f:c=>true}];
 const sel={c:[0,1],step:-3,cen:0,modo:2,list:[],jogo:0,nivel:1};
-const listaModo=m=>ROSTER.map((c,i)=>i).filter(i=>!ROSTER[i].oculto&&MODOS[m].f(ROSTER[i]));
+const listaModo=m=>ROSTER.map((c,i)=>i).filter(i=>!ROSTER[i].oculto&&MODOS[m].f(ROSTER[i])).sort((a,b)=>!!ROSTER[b].real-!!ROSTER[a].real||a-b);   // reais primeiro
 const BOBS=()=>ROSTER.map((c,i)=>i).filter(i=>ROSTER[i].saco).sort((a,b)=>!!ROSTER[a].real-!!ROSTER[b].real);
 const BOB=(real)=>ROSTER.findIndex(c=>c.saco&&!!c.real===!!real);   // BOB animado ou BOB MISTERIOSO (real)
 addEventListener('keydown',e=>{
