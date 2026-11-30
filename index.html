@@ -545,18 +545,17 @@ function drawImgFighter(f,o,gy,refl,c){
  const fc=P.flip?-f.facing:f.facing,up=gy-f.y,ko=f.st==='ko'&&!air,zs=(c.tam||1)*escala,sw=(ko?44*Math.pow(zs,0.75):Math.max(10,Math.max(30*Math.pow(zs,0.75),(c.base||0)*56*zs*1.12)-up/2))*(c.sombra||1);   // base aberta = sombra mais larga   // sombra do tamanho do lutador
  // movimento suave: inclinação, avanço e escala vão até o alvo aos poucos
  const S=f._s||(f._s={dx:P.dx,dy:P.dy,rot:P.rot,sx:P.sx,sy:P.sy});
- const k=ko?0.25:0.38;for(const q of ['dx','dy','rot','sx','sy'])S[q]+=(P[q]-S[q])*k;
+ const k=ko?0.2:0.28;   // mais suavefor(const q of ['dx','dy','rot','sx','sy'])S[q]+=(P[q]-S[q])*k;
  // troca de pose com transição curta (a pose anterior some em ~4 quadros)
- const WK=/^(idle|a\d|anda2?|junta|guarda)$/;
- if(f._fr!==F){if(f._fr&&!(WK.test(P.fr)&&WK.test(f._fk||'')))
-  {f._old=f._fr;f._fade=1;}f._fr=F;f._fk=P.fr;}
+ const WK=/^(idle|a\d|w\d|anda2?|guarda|passo2)$/;
+ if(f._fr!==F){if(f._fr){const walk=WK.test(P.fr)&&WK.test(f._fk||'');f._old=f._fr;f._fade=1;f._fdec=walk?0.14:0.16;f._fal=walk?0.4:0.5;}f._fr=F;f._fk=P.fr;}
  const dims=Fr=>{const HW=56*Fr.sc*(c.tam||1)*escala,s=HW/Fr.im.height;return{HW,w:Fr.im.width*s,ax:Fr.ax*s};};
  const draw=(Fr,img,al)=>{const d=dims(Fr);ctx.save();ctx.globalAlpha=al;ctx.translate(f.x+S.dx*f.facing,f.y+S.dy-(ko?d.ax:0));ctx.scale(fc,1);ctx.rotate(S.rot);ctx.scale(S.sx,S.sy);ctx.drawImage(img,-d.ax,-d.HW,d.w,d.HW);ctx.restore();};
  ctx.fillStyle=`rgba(6,16,42,${Math.max(0.2,0.55-up/120)})`;ctx.beginPath();ctx.ellipse(f.x-(ko?28*fc*zs:0),gy+0.5-(air||ko?0:(c.chao||0)*56*zs),sw/2,2.6*Math.min(zs,1.15)*Math.sqrt(c.sombra||1),0,0,7);ctx.fill();
  ctx.imageSmoothingEnabled=true;
  if(refl&&up<4&&!ko){ctx.save();ctx.translate(0,2*gy);ctx.scale(1,-1);draw(F,F.im,0.07);ctx.restore();}
  // rastro leve da pose anterior ATRÁS da nova (a nova fica sempre sólida)
- if(f._fade>0){draw(f._old,f._old.im,f._fade*0.35);f._fade-=0.34;}
+ if(f._fade>0){draw(f._old,f._old.im,f._fade*f._fade*(f._fal||0.4));f._fade-=(f._fdec||0.16);}   // a pose anterior some aos poucos (~6-7 quadros)
  draw(F,F.im,1);
  if(f.st==='stun'&&!f.bs&&f.t<4)draw(F,F.white,0.8);
  ctx.imageSmoothingEnabled=false;
